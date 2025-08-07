@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Form</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Test Student Form</h1>
+    <form id="testForm" method="post">
+        <div>
+            <label for="Name">Name:</label>
+            <input type="text" id="Name" name="Name" value="Test Student" />
+        </div>
+        <div>
+            <label for="Age">Age:</label>
+            <input type="number" id="Age" name="Age" value="20" />
+        </div>
+        <div>
+            <label for="Email">Email:</label>
+            <input type="email" id="Email" name="Email" value="test@example.com" />
+        </div>
+        <div>
+            <label for="Address">Address:</label>
+            <textarea id="Address" name="Address">Test Address</textarea>
+        </div>
+        <div>
+            <label for="DepartmentId">Department:</label>
+            <select id="DepartmentId" name="DepartmentId">
+                <option value="">-- Select Department --</option>
+                <option value="1">Computer Science</option>
+                <option value="2">Mathematics</option>
+                <option value="3">Physics</option>
+            </select>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            $('#DepartmentId').on('change', function() {
+                console.log('Department selected:', $(this).val());
+            });
+            
+            $('#testForm').on('submit', function(e) {
+                e.preventDefault();
+                console.log('Form submitted');
+                console.log('DepartmentId value:', $('#DepartmentId').val());
+                console.log('Form data:', $(this).serialize());
+                
+                var departmentId = $('#DepartmentId').val();
+                if (!departmentId || departmentId === '') {
+                    alert('Please select a department.');
+                    $('#DepartmentId').focus();
+                    return false;
+                }
+                
+                alert('Form would submit with DepartmentId: ' + departmentId);
+            });
+        });
+    </script>
+</body>
+</html> 

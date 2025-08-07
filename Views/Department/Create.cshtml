@@ -1,0 +1,89 @@
+﻿@model MVC_LAP2.Models.Department
+
+@{
+    ViewData["Title"] = "Create Department";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Department
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" id="createDepartmentForm">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="DeptName" class="form-label fw-bold">
+                                <i class="fas fa-building me-1"></i>@Html.DisplayNameFor(model => model.DeptName)
+                            </label>
+                            <input asp-for="DeptName" class="form-control form-control-lg" 
+                                   placeholder="Enter department name..." 
+                                   autocomplete="off" />
+                            <span asp-validation-for="DeptName" class="text-danger small"></span>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>Department name must be between 2 and 100 characters.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-arrow-left me-1"></i>Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg" id="saveBtn">
+                                <i class="fas fa-save me-1"></i>Save Department
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+    <script>
+        $(document).ready(function() {
+            // Form submission handling
+            $('#createDepartmentForm').on('submit', function() {
+                var submitBtn = $('#saveBtn');
+                var originalText = submitBtn.html();
+                
+                // Disable button and show loading state
+                submitBtn.prop('disabled', true);
+                submitBtn.html('<i class="fas fa-spinner fa-spin me-1"></i>Saving...');
+                
+                // Re-enable button after 5 seconds as fallback
+                setTimeout(function() {
+                    submitBtn.prop('disabled', false);
+                    submitBtn.html(originalText);
+                }, 5000);
+            });
+            
+            // Real-time validation feedback
+            $('#DeptName').on('input', function() {
+                var value = $(this).val();
+                var isValid = value.length >= 2 && value.length <= 100;
+                
+                if (isValid) {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+            
+            // Auto-focus on department name field
+            $('#DeptName').focus();
+        });
+    </script>
+}
